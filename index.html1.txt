@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Pom ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #140b18;
+      --bg-plum: #211026;
+      --card-bg: rgba(38, 20, 44, 0.72);
+      --gold: #e8c77b;
+      --gold-bright: #ffe6a7;
+      --rose: #f2a7b8;
+      --text-main: #f9f2eb;
+      --text-muted: #cbb8c4;
+      --parchment: #fdf6ec;
+      --ink: #2f1f26;
+      --border-soft: rgba(232, 199, 123, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #2d1433 0%, var(--bg-deep) 58%, #0c060f 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background Canvas for Sparkles & Confetti */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(20, 11, 24, 0.78);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--gold-bright);
+      background: rgba(232, 199, 123, 0.1);
+    }
+
+    .nav-btn.active {
+      color: #1a0d1f;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      font-weight: 600;
+      box-shadow: 0 4px 18px rgba(232, 199, 123, 0.35);
+    }
+
+    .sound-btn {
+      background: rgba(232, 199, 123, 0.12);
+      border: 1px solid var(--border-soft);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.08);
+      background: rgba(232, 199, 123, 0.22);
+    }
+
+    /* Main Content & Subpages */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4.5rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeInUp 0.55s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Typography */
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 0.78rem;
+      color: var(--rose);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+      line-height: 1.15;
+      color: var(--gold-bright);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      color: var(--gold-bright);
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Home Hero */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(75px, 120px));
+      justify-content: center;
+      gap: 0.9rem;
+      margin: 2rem auto 2.4rem;
+    }
+
+    .time-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1.1rem 0.6rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .time-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1c0f22;
+      border: none;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(232, 199, 123, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(232, 199, 123, 0.48);
+    }
+
+    .wish-toast {
+      margin: 1.8rem auto 0;
+      max-width: 580px;
+      min-height: 62px;
+      padding: 1rem 1.4rem;
+      border-radius: 16px;
+      background: rgba(242, 167, 184, 0.12);
+      border: 1px solid rgba(242, 167, 184, 0.32);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      color: #ffeaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s ease;
+    }
+
+    .wish-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section Header */
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.3rem;
+    }
+
+    /* Memories Grid */
+    .memories-grid {
+      display: grid;
+      grid
